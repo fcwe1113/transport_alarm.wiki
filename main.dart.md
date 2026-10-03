@@ -1,2 +1,2 @@
 # main.dart
-This is the entry point of the whole program
+This is the entry point of the whole program, triggered when either AppDelegate.swift executes `return super.application(application, didFinishLaunchingWithOptions: launchOptions)` for iOS or when the flutter engine starts running for android.
