@@ -9,6 +9,8 @@ The wiki will be split into a few big categories, split into the uses for each f
 
 * Locales
 
+* Models
+
 * Screens
 
 * Localization 
@@ -19,4 +21,36 @@ The wiki will be split into a few big categories, split into the uses for each f
 
 ## main.dart
 
-bla
+This is the entry point of the whole program, triggered when:
+
+* iOS: AppDelegate.swift executes `return super.application(application, didFinishLaunchingWithOptions: launchOptions)`
+
+* android: MainActivity.kt runs `FlutterActivity()`
+
+Both starts up the Flutter engine to run the rest of the app on, the first file ran after the engine starts is main.dart. The file does the booting setup code needed for the rest of the app to work, to list them all:
+
+1. get the app's display language (via `LocaleSelectionService`)
+
+2. load the appropriate localization string (via the `AppStrings` class)
+
+3. get the googlemaps api key
+
+4. (iOS only) get the device's APNS token and store the token in `ApnsTokenService`
+
+5. check if the user completed first use setup before
+
+6. enter the main app with `runApp`
+
+The code then builds the root widget the rest of the app lives under, it hooks up the 
+
+## Services
+
+Here is a list of "Services", or utility methods and classes that are needed across different parts of the app.
+
+### `LocaleSelectionService`
+
+Fetches the app language settings and enabled locale settings from flutter's `SharedPreferences` plugin
+
+### `ApnsTokenService`
+
+Sets up a continuous handler for the iOS APNS token from the swift code, the token can be fetched via `getToken()`
