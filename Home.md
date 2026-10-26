@@ -3,7 +3,7 @@ This is written mostly for my own use, but it is also here for you if you wanted
 
 The wiki will be split into a few big categories, split into the uses for each file. With all starting from [lib/main.dart](https://github.com/fcwe1113/transport_alarm/wiki/main.dart)
 
-* Interfaces
+* [Interfaces](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces)
 1. lib/transit/locale/transit_locale.dart: TransitLocale, which every region (HK, GB) implements
 2. lib/transit/transit_provider.dart: TransitProvider, which every operator (KMB, Citybus, BODS) implements
 3. lib/transit/services/gtfs_sync_service.dart: GtfsSyncProvider, where a region’s timetable comes from and how it’s imported
