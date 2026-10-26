@@ -19,6 +19,8 @@ The wiki will be split into a few big categories, split into the uses for each f
 
 * Swift code
 
+* Server code
+
 ## Services
 
 Here is a list of "Services", or utility methods and classes that are needed across different parts of the app.
