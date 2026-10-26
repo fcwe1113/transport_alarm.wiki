@@ -4,11 +4,11 @@ This is written mostly for my own use, but it is also here for you if you wanted
 The wiki will be split into a few big categories, split into the uses for each file. With all starting from [lib/main.dart](https://github.com/fcwe1113/transport_alarm/wiki/main.dart)
 
 * [Interfaces](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces)
-1. lib/transit/locale/transit_locale.dart: TransitLocale, which every region (HK, GB) implements
-2. lib/transit/transit_provider.dart: TransitProvider, which every operator (KMB, Citybus, BODS) implements
-3. lib/transit/services/gtfs_sync_service.dart: GtfsSyncProvider, where a region’s timetable comes from and how it’s imported
-4. lib/transit/progress_callback.dart: ProgressCallback, how long tasks report progress to the loading screen
-5. lib/transit/cancellation.dart: the cancel signal, and the exception thrown when the user cancels a download
+1. [lib/transit/locale/transit_locale.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitlocaletransit_localedart): TransitLocale, which every region (HK, GB) implements
+2. [lib/transit/transit_provider.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransittransit_providerdart): TransitProvider, which every operator (KMB, Citybus, BODS) implements
+3. [lib/transit/services/gtfs_sync_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitservicesgtfs_sync_servicedart): GtfsSyncProvider, where a region’s timetable comes from and how it’s imported
+4. [lib/transit/progress_callback.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitprogress_callbackdart): ProgressCallback, how long tasks report progress to the loading screen
+5. [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitcancellationdart): the cancel signal, and the exception thrown when the user cancels a download
 * Services
 
 Transit data-related
