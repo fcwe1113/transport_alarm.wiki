@@ -1,4 +1,4 @@
-# [`main.dart`](https://github.com/fcwe1113/transport_alarm/blob/master/lib/main.dart)
+# [`lib/main.dart`](https://github.com/fcwe1113/transport_alarm/blob/master/lib/main.dart)
 
 This is the entry point of the whole program
 
