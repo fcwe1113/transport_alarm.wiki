@@ -1,4 +1,4 @@
-Services are the pieces of code seperated out onto their own files because various parts of the code would call to it
+Services are the pieces of code seperated out onto their own files because various parts of the code would call to it, or complex pieces of code that would be better off self contained instead of being in a file about something unrelated
 # Transit data-related
 ## lib/transit_bootstrap.dart
 downloads every enabled region’s data (first setup, full reload)
