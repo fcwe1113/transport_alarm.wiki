@@ -18,6 +18,10 @@ Helper function to make an exception to not record cancelled network calls as fa
 Helper function to get the locale's name in the current display language, fallback to English if one is not found, fallback to code if all else fails
 ## [lib/transit/services/gtfs_database.dart](https://github.com/fcwe1113/transport_alarm/blob/master/lib/transit/services/gtfs_database.dart)
 Defines the `GtfsDatabase` class that deals with the underlying database calls of each locale's database file.
+### Constructors
+1. `GtfsDatabase._`: Actually creates a `GtfsDatabase` like a normal constructor, the other 2 constructors build upon this one
+2. `GtfsDatabase.forLocale`: Creates the object using the provided locale code using the default path (just the locale code as directory name), this is the public constructor used by the wider codebase
+3. `GtfsDatabase._atPath`: Creates the object using the provided locale code and path, only used for creating staging databases by `refreshAtomically`
 ### Member variables
 * Static fields
     1. A `Map` pairing the locale code (e.g. `hk`) to their corresponding `GtfsDatabase`, forms as a unified locale to database mapper accessible publicly (`_instances`)
