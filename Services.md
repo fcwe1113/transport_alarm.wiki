@@ -20,8 +20,16 @@ Helper function to get the locale's name in the current display language, fallba
 Defines the `GtfsDatabase` class that deals with the underlying database calls of each locale's database file.
 ### Member variables
 * Static fields
-    1. `_instances`
-    2. `_databases`
+    1. A `Map` pairing the locale code (e.g. `hk`) to their corresponding `GtfsDatabase`, forms as a unified locale to database mapper accessible publicly (`_instances`)
+    2. A cache for any currently open database connections, mapped to their corresponding locale code or staging path, currently used by both the atomic data importer and when the live databases are read, `refreshAtomically` when completed successfully replaces the staging database into the completed live database (`_databases`)
+    3. A key that function as a mutual exclusion (or Mutex) lock and waits for the method currently using the database to release the lock (`_replacementBarrier`)
+    4. A queue for executing database calls blocked by `_replacementBarrier` (`_refreshTails`)
+    5. A cache for recording any half-built staging database within a locale's data importing process, currently only GB uses this in between finishing import of one region zip and starting another (`_deferredStagingPaths`)
+    6. A record to show which version of the database the class currently is using, this is to show to other isolates (currently only used when android alarm checks get triggered) that they are accessing an older version database (`_openedGeneration`)
+    7. A record on when did the app last ran a generation check (`_generationCheckedAt`)
+    8. How frequently should the database generations be checked (`_generationCheckInterval`)
+* Instance fields
+    1. drdr
 ## lib/transit/services/gtfs_sync_service.dart
 syncing a provided gtfs provider's data onto device
 ## lib/transit/services/arrival_resolver.dart
