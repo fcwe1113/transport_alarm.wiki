@@ -9,7 +9,6 @@ The wiki will be split into a few big categories, split into the uses for each f
 3. [lib/transit/services/gtfs_sync_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitservicesgtfs_sync_servicedart): `GtfsSyncProvider`, where a region’s timetable comes from and how it’s imported
 4. [lib/transit/progress_callback.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitprogress_callbackdart): `ProgressCallback`, how long tasks report progress to the loading screen
 5. [lib/transit/transit_operation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransittransit_operationdart): `TransitOperation`, an interface between the data operation and the `LoadingScreen`, also a simple data struct
-6. [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitcancellationdart): the cancel signal, and the exception thrown when the user cancels a download
 * Services
 
 Transit data-related
@@ -50,6 +49,7 @@ General
 22. lib/services/region_cleanup_service.dart: deletes a removed region’s data and alarms, and trims alarms with missing routes
 23. lib/services/timezone_service.dart: the current time in a region’s time zone
 24. lib/services/geo_utils.dart: distance between two points
+25. lib/transit/cancellation.dart: the cancel signal, and the exception thrown when the user cancels a download
 * Locales (One page per locale)
 lib/locale_registry.dart: the list of supported regions
 
