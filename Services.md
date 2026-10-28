@@ -16,7 +16,7 @@ Consult [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_al
 Helper function to make an exception to not record cancelled network calls as failures
 ### `_displayName`
 Helper function to get the locale's name in the current display language, fallback to English if one is not found, fallback to code if all else fails
-## lib/transit/services/gtfs_database.dart
+## [lib/transit/services/gtfs_database.dart](https://github.com/fcwe1113/transport_alarm/blob/master/lib/transit/services/gtfs_database.dart)
 each region’s SQLite timetable database: queries, atomic refresh, delete
 ## lib/transit/services/gtfs_sync_service.dart
 syncing a provided gtfs provider's data onto device
