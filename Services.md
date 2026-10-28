@@ -29,7 +29,12 @@ Defines the `GtfsDatabase` class that deals with the underlying database calls o
     7. A record on when did the app last ran a generation check (`_generationCheckedAt`)
     8. How frequently should the database generations be checked (`_generationCheckInterval`)
 * Instance fields
-    1. drdr
+    1. The locale code (`locale`)
+    2. The explicit database path, used while a staging database is present, can be `null` (`_explicitDatabasePath`)
+    3. A cache to store the current stop's routes (`_routesForStopCache`)
+* Getters
+    1. `_cacheKey`: resolve into `_explicitDatabasePath`, if its `null` then returns the locale code signifying no staging database is present
+    2. `database`: returns an open `sqflite` connection to this instance's locale code, will await for any mutex lock in place in `_replaceBarrier` before yielding the connection, behaviour changes depending on present database state, for details see (insert non existent at the time of writing wiki page)
 ## lib/transit/services/gtfs_sync_service.dart
 syncing a provided gtfs provider's data onto device
 ## lib/transit/services/arrival_resolver.dart
