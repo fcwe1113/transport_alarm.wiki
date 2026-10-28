@@ -14,40 +14,41 @@ The wiki will be split into a few big categories, split into the uses for each f
 Transit data-related
 1. lib/transit_bootstrap.dart: downloads every enabled region’s data (first setup, full reload)
 2. lib/transit/services/gtfs_database.dart: each region’s SQLite timetable database: queries, atomic refresh, delete
-3. lib/transit/services/arrival_resolver.dart: merges live and timetable arrivals for a stop
-4. lib/transit/services/api_caller.dart: shared HTTP calls with retries and “last fetched” records
-5. lib/transit/services/csv_stream_parser.dart: reads large GTFS CSV files without loading them whole
-6. lib/transit/services/download_progress.dart: download progress reporting
-7. lib/transit/services/locale_selection_service.dart: enabled regions, app language, setup done, locale-change rollback
-8. lib/transit/services/staleness_tracker.dart: when each region’s data was last refreshed
-9. lib/transit/services/stale_data_reminder.dart: when to remind the user their data is out of date
-10. lib/transit/services/temp_file_cleaner.dart: deletes leftovers from a killed download
+3. lib/transit/services/gtfs_sync_service.dart: syncing a provided gtfs provider's data onto device
+4. lib/transit/services/arrival_resolver.dart: merges live and timetable arrivals for a stop
+5. lib/transit/services/api_caller.dart: shared HTTP calls with retries and “last fetched” records
+6. lib/transit/services/csv_stream_parser.dart: reads large GTFS CSV files without loading them whole
+7. lib/transit/services/download_progress.dart: download progress reporting
+8. lib/transit/services/locale_selection_service.dart: enabled regions, app language, setup done, locale-change rollback
+9. lib/transit/services/staleness_tracker.dart: when each region’s data was last refreshed
+10. lib/transit/services/stale_data_reminder.dart: when to remind the user their data is out of date
+11. lib/transit/services/temp_file_cleaner.dart: deletes leftovers from a killed download
 
 Alarm scheduling related(shared)
 
-11. lib/services/alarm_lifecycle_service.dart: create, enable, disable and delete alarms, and the iOS ping resync
-12. lib/services/alarm_storage_service.dart: reads and writes alarms.json
+12. lib/services/alarm_lifecycle_service.dart: create, enable, disable and delete alarms, and the iOS ping resync
+13. lib/services/alarm_storage_service.dart: reads and writes alarms.json
 
 Alarm scheduling related(Android)
 
-13. lib/services/android_alarm_coordinator.dart: all Android alarm logic: checks, rings, countdown, background entry point
-14. lib/services/notification_service.dart: rings, countdown, notices, permissions
+14. lib/services/android_alarm_coordinator.dart: all Android alarm logic: checks, rings, countdown, background entry point
+15. lib/services/notification_service.dart: rings, countdown, notices, permissions
 packages/live_update_countdown/lib/live_update_countdown.dart: the Dart side of the Live Update countdown plugin
 
 Alarm scheduling related(iOS)
 
-15. lib/services/alarm_server_service.dart: Worker calls: schedule, reschedule, cancel, update_token
-16. lib/services/apns_token_service.dart: the push token from AppDelegate
-17. lib/services/ping_watchdog_service.dart: arms and disarms the watchdog notification
-18. lib/services/orphaned_ping_store.dart: pings that failed to cancel, retried later
-19. lib/services/alarm_kit_service.dart: AlarmKit, currently unused
+16. lib/services/alarm_server_service.dart: Worker calls: schedule, reschedule, cancel, update_token
+17. lib/services/apns_token_service.dart: the push token from AppDelegate
+18. lib/services/ping_watchdog_service.dart: arms and disarms the watchdog notification
+19. lib/services/orphaned_ping_store.dart: pings that failed to cancel, retried later
+20. lib/services/alarm_kit_service.dart: AlarmKit, currently unused
 
 General
 
-20. lib/services/app_group_storage.dart: the shared folder (the App Group on iOS, the documents folder on Android), plus the device ID and language for the extensions
-21. lib/services/region_cleanup_service.dart: deletes a removed region’s data and alarms, and trims alarms with missing routes
-22. lib/services/timezone_service.dart: the current time in a region’s time zone
-23. lib/services/geo_utils.dart: distance between two points
+21. lib/services/app_group_storage.dart: the shared folder (the App Group on iOS, the documents folder on Android), plus the device ID and language for the extensions
+22. lib/services/region_cleanup_service.dart: deletes a removed region’s data and alarms, and trims alarms with missing routes
+23. lib/services/timezone_service.dart: the current time in a region’s time zone
+24. lib/services/geo_utils.dart: distance between two points
 * Locales (One page per locale)
 lib/locale_registry.dart: the list of supported regions
 
