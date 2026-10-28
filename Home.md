@@ -107,13 +107,15 @@ Transit data-related
 2. lib/l10n/app_languages.dart: the list of display languages
 3. lib/l10n/app_language_state.dart: the current language (appLanguageCodeNotifier) and Flutter locales
 * Swift code
-1. NotificationService.swift: the extension entry point
-2. NativePingHandler.swift: decides estimate, ring or end, and reschedules the ping
-3. PingTiming.swift: ring timing from the learned arrival second
-4. AlarmWindow.swift: alarm windows and next occurrences
-5. NativeTransitETAProvider.swift: live ETA requests per operator
-6. NativeTransitLocale.swift: per-region settings
-7. GBLiveArrivals.swift: GB (BODS, TfL) live arrivals
+1. ios/Runner/AppDelegate.swift: the flutter connector to native ios code
+2. ios/Runner/PingAcknowledgementHandler.swift
+3. ios/NotificationServiceExtention/NotificationService.swift: the extension entry point
+4. ios/NotificationServiceExtention/NativePingHandler.swift: decides estimate, ring or end, and reschedules the ping
+5. ios/NotificationServiceExtention/PingTiming.swift: ring timing from the learned arrival second
+6. ios/NotificationServiceExtention/AlarmWindow.swift: alarm windows and next occurrences
+7. ios/NotificationServiceExtention/NativeTransitETAProvider.swift: live ETA requests per operator
+8. ios/NotificationServiceExtention/NativeTransitLocale.swift: per-region settings
+9. ios/NotificationServiceExtention/GBLiveArrivals.swift: GB (BODS, TfL) live arrivals
 * Server code
 backend/index.ts
 
