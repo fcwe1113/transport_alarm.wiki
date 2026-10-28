@@ -1,7 +1,21 @@
 Services are the pieces of code seperated out onto their own files because various parts of the code would call to it, or complex pieces of code that would be better off self contained instead of being in a file about something unrelated
 # Transit data-related
-## lib/transit_bootstrap.dart
-downloads every enabled region’s data (first setup, full reload)
+## [lib/transit_bootstrap.dart](https://github.com/fcwe1113/transport_alarm/blob/master/lib/transit_bootstrap.dart)
+Code entry point to download every enabled region’s data (first setup, full reload).
+### `initializeTransitData`
+A publicly accessible call to `_refreshEnabledLocales` below, and outputs a finish message at the end into `ProgressCallback`. Currently called by first time setup and the "Reload data" settings button.
+### `refreshStaleProviders`
+Does the same as above but flips the `onlyStale` flag to true, currently used in the "Refresh data" settings button
+### `_refreshEnabledLocales`
+The main data updating loop, it will look through each enabled (or selected) `TransitLocale`:
+1. Updating the GTFS timetables for each `gtfsProvider`, calling `syncFeed` if `forceRefresh` is true or if `forceRefresh` is false and locale reports data being stale, `onlyStale` flag is a circuit breaker to prevent full rebuilds from triggering async staleness check. Each individual update call is tracked by its success and failures while continuing onto the next provider if something fails, `cancelToken` is passed into provider `syncFeed` to enable mid running cancellation.
+2. Updating the data for each `transitProvider` by calling their `refresh` method again with the same checks for calling `syncFeed` above. With the same non-blocking error handling and `cencelToken` passing.
+3. Matches operator stops to their corresponding GTFS stop by calling `locale.db.matchOperatorStopsToGtfs()`, locales with the `matchingRequired` flag set to false would skip this step, as well as if the locale did not change in the previous 2 steps.
+Consult [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitcancellationdart) for how cancelling works.
+### `_rethrowIfCancelled`
+Helper function to make an exception to not record cancelled network calls as failures
+### `_displayName`
+Helper function to get the locale's name in the current display language, fallback to English if one is not found, fallback to code if all else fails
 ## lib/transit/services/gtfs_database.dart
 each region’s SQLite timetable database: queries, atomic refresh, delete
 ## lib/transit/services/gtfs_sync_service.dart
