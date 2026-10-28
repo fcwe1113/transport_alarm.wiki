@@ -8,7 +8,8 @@ The wiki will be split into a few big categories, split into the uses for each f
 2. [lib/transit/transit_provider.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransittransit_providerdart): TransitProvider, which every operator (KMB, Citybus, BODS) implements
 3. [lib/transit/services/gtfs_sync_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitservicesgtfs_sync_servicedart): GtfsSyncProvider, where a region’s timetable comes from and how it’s imported
 4. [lib/transit/progress_callback.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitprogress_callbackdart): ProgressCallback, how long tasks report progress to the loading screen
-5. [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitcancellationdart): the cancel signal, and the exception thrown when the user cancels a download
+5. [lib/transit/transit_operation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransittransit_operationdart): `TransitOperation`, an interface between the data operation and the `LoadingScreen`, also a simple data struct
+6. [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitcancellationdart): the cancel signal, and the exception thrown when the user cancels a download
 * Services
 
 Transit data-related
