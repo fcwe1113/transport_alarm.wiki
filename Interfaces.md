@@ -36,5 +36,3 @@ Interfaces are basically reusable blueprints for other classes that actually imp
 1. The `ProgressCallback` of the operation (`onProgress`)
 2. A flag to show this operation is a refresh or a reload, `true` would mean its a reload (`forceRefresh`)
 3. The cancellation trigger accecible from `LoadingScreen` (`cancelToken`)
-# [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/blob/master/lib/transit/cancellation.dart)
-the cancel signal, and the exception thrown when the user cancels a download
