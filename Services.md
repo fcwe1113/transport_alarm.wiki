@@ -72,7 +72,7 @@ Defines the `GtfsDatabase` class that deals with the underlying database calls o
 | `batchInsertStops`         | `stop_id`, `stop_name`                                 | lat/lon → 0, 0                                      | replace        |
 | `batchInsertStopTimes`     | `trip_id`, `arrival_time`, `departure_time`, `stop_id` | `stop_sequence` → 0; times normalised to `HH:MM:SS` | plain `INSERT` |
 
-Note that `agency_id` is required even if the GTFS spec allows omitting it with only 1 agency, due to other parts of the code running `INNER JOIN` on `gtfs_agencies`, make one up if there isn't one
+* Note that `agency_id` is required even if the GTFS spec allows omitting it with only 1 agency, due to other parts of the code running `INNER JOIN` on `gtfs_agencies`, make one up if there isn't one
 
     3. jhv
 ## lib/transit/services/gtfs_sync_service.dart
