@@ -9,49 +9,48 @@ The wiki will be split into a few big categories, split into the uses for each f
 3. [lib/transit/services/gtfs_sync_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitservicesgtfs_sync_servicedart): `GtfsSyncProvider`, where a region’s timetable comes from and how it’s imported
 4. [lib/transit/progress_callback.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransitprogress_callbackdart): `ProgressCallback`, how long tasks report progress to the loading screen
 5. [lib/transit/transit_operation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Interfaces#libtransittransit_operationdart): `TransitOperation`, an interface between the data operation and the `LoadingScreen`, also a simple data struct
-* Services
+* [Services](https://github.com/fcwe1113/transport_alarm/wiki/Services)
 
-Transit data-related
-1. lib/transit_bootstrap.dart: downloads every enabled region’s data (first setup, full reload)
-2. lib/transit/services/gtfs_database.dart: each region’s SQLite timetable database: queries, atomic refresh, delete
-3. lib/transit/services/gtfs_sync_service.dart: syncing a provided gtfs provider's data onto device
-4. lib/transit/services/arrival_resolver.dart: merges live and timetable arrivals for a stop
-5. lib/transit/services/api_caller.dart: shared HTTP calls with retries and “last fetched” records
-6. lib/transit/services/csv_stream_parser.dart: reads large GTFS CSV files without loading them whole
-7. lib/transit/services/download_progress.dart: download progress reporting
-8. lib/transit/services/locale_selection_service.dart: enabled regions, app language, setup done, locale-change rollback
-9. lib/transit/services/staleness_tracker.dart: when each region’s data was last refreshed
-10. lib/transit/services/stale_data_reminder.dart: when to remind the user their data is out of date
-11. lib/transit/services/temp_file_cleaner.dart: deletes leftovers from a killed download
+[Transit data-related](https://github.com/fcwe1113/transport_alarm/wiki/Services#transit-data-related)
+1. [lib/transit_bootstrap.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransit_bootstrapdart): downloads every enabled region’s data (first setup, full reload)
+2. [lib/transit/services/gtfs_database.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesgtfs_databasedart): each region’s SQLite timetable database: queries, atomic refresh, delete
+3. [lib/transit/services/gtfs_sync_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesgtfs_sync_servicedart): syncing a provided gtfs provider's data onto device
+4. [lib/transit/services/arrival_resolver.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesarrival_resolverdart): merges live and timetable arrivals for a stop
+5. [lib/transit/services/api_caller.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesapi_callerdart): shared HTTP calls with retries and “last fetched” records
+6. [lib/transit/services/csv_stream_parser.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicescsv_stream_parserdart): reads large GTFS CSV files without loading them whole
+7. [lib/transit/services/download_progress.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesdownload_progressdart): download progress reporting
+8. [lib/transit/services/locale_selection_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitserviceslocale_selection_servicedart): enabled regions, app language, setup done, locale-change rollback
+9. [lib/transit/services/staleness_tracker.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesstaleness_trackerdart): when each region’s data was last refreshed
+10. [lib/transit/services/stale_data_reminder.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicesstale_data_reminderdart): when to remind the user their data is out of date
+11. [lib/transit/services/temp_file_cleaner.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitservicestemp_file_cleanerdart): deletes leftovers from a killed download
 
-Alarm scheduling related(shared)
+[Alarm scheduling related(shared)](https://github.com/fcwe1113/transport_alarm/wiki/Services#alarm-scheduling-relatedshared)
 
-12. lib/services/alarm_lifecycle_service.dart: create, enable, disable and delete alarms, and the iOS ping resync
-13. lib/services/alarm_storage_service.dart: reads and writes alarms.json
+12. [lib/services/alarm_lifecycle_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesalarm_lifecycle_servicedart): create, enable, disable and delete alarms, and the iOS ping resync
+13. [lib/services/alarm_storage_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesalarm_storage_servicedart): reads and writes alarms.json
 
-Alarm scheduling related(Android)
+[Alarm scheduling related(Android)](https://github.com/fcwe1113/transport_alarm/wiki/Services#alarm-scheduling-relatedandroid)
 
-14. lib/services/android_alarm_coordinator.dart: all Android alarm logic: checks, rings, countdown, background entry point
-15. lib/services/notification_service.dart: rings, countdown, notices, permissions
-packages/live_update_countdown/lib/live_update_countdown.dart: the Dart side of the Live Update countdown plugin
+14. [lib/services/android_alarm_coordinator.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesandroid_alarm_coordinatordart): all Android alarm logic: checks, rings, countdown, background entry point
+15. [lib/services/notification_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesnotification_servicedart): rings, countdown, notices, permissions
 
 Alarm scheduling related(iOS)
 
-16. lib/services/alarm_server_service.dart: Worker calls: schedule, reschedule, cancel, update_token
-17. lib/services/apns_token_service.dart: the push token from AppDelegate
-18. lib/services/ping_watchdog_service.dart: arms and disarms the watchdog notification
-19. lib/services/orphaned_ping_store.dart: pings that failed to cancel, retried later
-20. lib/services/alarm_kit_service.dart: AlarmKit, currently unused
+16. [lib/services/alarm_server_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesalarm_server_servicedart): Worker calls: schedule, reschedule, cancel, update_token
+17. [lib/services/apns_token_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesapns_token_servicedart): the push token from AppDelegate
+18. [lib/services/ping_watchdog_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesping_watchdog_servicedart): arms and disarms the watchdog notification
+19. [lib/services/orphaned_ping_store.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesorphaned_ping_storedart): pings that failed to cancel, retried later
+20. [lib/services/alarm_kit_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesalarm_kit_servicedart): AlarmKit, currently unused
 
-General
+[General](https://github.com/fcwe1113/transport_alarm/wiki/Services#general)
 
-21. lib/services/app_group_storage.dart: the shared folder (the App Group on iOS, the documents folder on Android), plus the device ID and language for the extensions
-22. lib/services/region_cleanup_service.dart: deletes a removed region’s data and alarms, and trims alarms with missing routes
-23. lib/services/timezone_service.dart: the current time in a region’s time zone
-24. lib/services/geo_utils.dart: distance between two points
-25. lib/transit/cancellation.dart: the cancel signal, and the exception thrown when the user cancels a download
+21. [lib/services/app_group_storage.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesapp_group_storagedart): the shared folder (the App Group on iOS, the documents folder on Android), plus the device ID and language for the extensions
+22. [lib/services/region_cleanup_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesregion_cleanup_servicedart): deletes a removed region’s data and alarms, and trims alarms with missing routes
+23. [lib/services/timezone_service.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicestimezone_servicedart): the current time in a region’s time zone
+24. [lib/services/geo_utils.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesgeo_utilsdart): distance between two points
+25. [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitcancellationdart): the cancel signal, and the exception thrown when the user cancels a download
 * Locales (One page per locale)
-lib/locale_registry.dart: the list of supported regions
+26. lib/locale_registry.dart: the list of supported regions
 
 Hong Kong:
 
