@@ -50,7 +50,7 @@ Alarm scheduling related(iOS)
 24. [lib/services/geo_utils.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libservicesgeo_utilsdart): distance between two points
 25. [lib/transit/cancellation.dart](https://github.com/fcwe1113/transport_alarm/wiki/Services#libtransitcancellationdart): the cancel signal, and the exception thrown when the user cancels a download
 * Locales (One page per locale)
-26. lib/locale_registry.dart: the list of supported regions
+lib/locale_registry.dart: the list of supported regions
 
 Hong Kong:
 
