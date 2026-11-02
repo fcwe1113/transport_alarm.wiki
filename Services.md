@@ -64,9 +64,52 @@ Defines the `GtfsDatabase` class that deals with the underlying database calls o
     8. `_createCalendarDatesTable (DatabaseExecutor db)`/`_createAgenciesTable (DatabaseExecutor db)`: Called when upgrading a version 1 database into version 2
     9. `_createStopMappingTable(db)`: Valled when upgrading a version <3 database into version 3
 * Writes
+    * Bulk GTFS import
     1. `_insertRows(db, table, columns, rows, {replace = false})`: Pack `999 ~/ columns.length` into each `INSERT` (`INSERT OR REPLACE` if replace is `true`) due to SQLite's 999 parameter limit on older android
     2. `_contentsChanged()`: Clears `_routesForStopCache`
-    3. `_insertGtfsRows(file, table, header, rows, columns, {replace})`
+    3. `_insertGtfsRows(fileName, table, header, rows, columns, { replace = true, keep })`: takes in the rows provided by `batchInsertRoutes`, `batchInsertAgencies`, `batchInsertTrips`, `batchInsertCalendar`, `batchInsertCalendarDates`, `batchInsertStops` and `batchInsertStopTimes` to conduct insert operations on the provided table and fields
+        * `fileName`: `String` of the filename to be read
+        * `table`: `String` of the table to be written into
+        * `header`: `String` of the file header, usually line 1 in the GTFS csv format
+        * `rows`: `List` of rows to be read into the database
+        * `columns`: `List` of columns depicted by a type of the `_GtfsColumn`
+        * `replace`: Flag to tell the function to replace existing rows or not
+        * `keep`: A function to tell the method which entries to be excluded from being replace
+    * Operator data
+    1. `upsertOperatorStops(stops)`: Insert or replace operator stops, names are saved in JSON
+    2. `upsertOperatorRoutes(routes)`: Insert or replace operator routes, names are saved in JSON
+    3. `deleteOperatorRoutes(ids)`: Delete routes and their stop lists
+    4. `upsertRouteStops(routeId, stopIds)`: Replaces a route's stop list
+    * Post-processing
+    1. `interpolateMissingArrivalTimes({cancelToken})`: Fills in empty arrival times with linear interpolation, only ran for locales with the `matchingRequired` flag on
+    2. `matchOperatorStopsToGtfs({maxDistanceMeters})`: Matches by English name, falling back to the nearest stop within 150m
+* Reads
+    * Existence checks
+    1. `hasOperatorStops(providerCode)`: For if provider has >=1 operator stops
+    2. `hasOperatorStop(id)`: For if a provided operator id exists
+    3. `hasRouteStops(routeId)`: For if a provided route has a stop list
+    4. `hasOperatorRouteStops(providerCode)`: For if any of the provider's routes have a stop list
+    5. `hasUsableGtfsData()`: For if all of the 5 main GTFS tables (`gtfs_routes`, `gtfs_trips`, `gtfs_calendar`, `gtfs_stops`, `gtfs_stop_times`) have data within
+    * Operator lookups
+    1. `getOperatorRoutes(providerCode)`: Get all of an operator's routes
+    2. `getOperatorStopIdsForProvider(providerCode)`: Get all distinct stop IDs on the given provider
+    3. `getRouteNumbersForOperatorStop(id)`: Get all route numbers serving a stop
+    * Stops and routes for the UI and alarms
+    1. `getAllGtfsStops({languageCode})`: Gets all GTFS stops for a region, or all GTFS stops with a mapped operator stop for non GTFS-only regions
+    2. `getGtfsStopById(id, {languageCode})`: get the GTFS stop of the provided `id`
+    3. `getRoutesForGtfsStop(id)`: Get the cached list in `_routesForStopCache`, read from database if not present in cache, will not cache failed lookups
+    4. `_queryRoutesForGtfsStop(id)`: Called when cache not present in `getRoutesForGtfsStop(id)`, leaves out routes terminating at the stop
+        * GTFS-only regions: Built from trips table
+        * Other regions: Uses operator specific data
+    5. `getOperatorStopIds(id, {providerCode})`: Maps operator stop to the provider ID, returns manually compiled `<provider>:<stopId>` without lookup for GTFS-only regions
+    6. `getOperatorStopIdForRouteAtGtfsStop(...)`: Picks the operator stop used for an alarm's live-arrival URL
+    * Timetable
+    1. `getUpcomingDepartures(stopId, {limit})`: Today's departures plus yesterday's trips running past midnight, merged and sorted
+    2. `_departuresOnServiceDay(...)`: One service day's query, applying the weekday calendar and `calendar_dates` changes, the destination is each trip's last stop
+* Time helpers
+    1. `_timeToSeconds(hhmmss)`: Converts `"25:10:00"` to `90600`
+    2. `_normalizedTime(raw)`: Normalize time formats to `"HH:MM:SS"`
+    3. `_secondsToTime(seconds)`: Converts `90600` to `"25:10:00"`, hours past 24 aren't wrapped
 ## lib/transit/services/gtfs_sync_service.dart
 syncing a provided gtfs provider's data onto device
 ## lib/transit/services/arrival_resolver.dart
